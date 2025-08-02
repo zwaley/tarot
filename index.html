@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>塔罗牌占卜 - 算命大师</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔮 塔罗牌占卜</h1>
+            <p>静心冥想你的问题，然后选择三张牌来揭示你的过去、现在和未来</p>
+        </header>
+
+        <main>
+            <!-- 游戏开始界面 -->
+            <div id="start-screen" class="screen active">
+                <div class="preview-cards">
+                    <div class="preview-card">🔮</div>
+                    <div class="preview-card">🔮</div>
+                    <div class="preview-card">🔮</div>
+                    <div class="preview-card">🔮</div>
+                    <div class="preview-card">🔮</div>
+                </div>
+                <div class="question-input">
+                    <label for="question">请在心中默念你想要询问的问题：</label>
+                    <textarea id="question" placeholder="例如：我的爱情运势如何？我的事业发展怎样？" rows="3"></textarea>
+                </div>
+                <button id="start-btn" class="btn-primary">开始占卜</button>
+            </div>
+
+            <!-- 选牌界面 -->
+            <div id="card-selection-screen" class="screen">
+                <div class="instruction">
+                    <h2>请选择三张牌</h2>
+                    <p>第一张代表过去，第二张代表现在，第三张代表未来</p>
+                </div>
+                <div class="card-deck">
+                    <!-- 卡牌将通过JavaScript动态生成 -->
+                </div>
+                <div class="selected-cards">
+                    <div class="card-slot" data-position="past">
+                        <span>过去</span>
+                    </div>
+                    <div class="card-slot" data-position="present">
+                        <span>现在</span>
+                    </div>
+                    <div class="card-slot" data-position="future">
+                        <span>未来</span>
+                    </div>
+                </div>
+                <button id="reveal-btn" class="btn-primary" disabled>揭示结果</button>
+            </div>
+
+            <!-- 结果展示界面 -->
+            <div id="result-screen" class="screen">
+                <h2>🌟 占卜结果</h2>
+                <div class="result-cards">
+                    <div class="result-card" data-position="past">
+                        <div class="card-image"></div>
+                        <h3>过去</h3>
+                        <h4 class="card-name"></h4>
+                        <p class="card-meaning"></p>
+                    </div>
+                    <div class="result-card" data-position="present">
+                        <div class="card-image"></div>
+                        <h3>现在</h3>
+                        <h4 class="card-name"></h4>
+                        <p class="card-meaning"></p>
+                    </div>
+                    <div class="result-card" data-position="future">
+                        <div class="card-image"></div>
+                        <h3>未来</h3>
+                        <h4 class="card-name"></h4>
+                        <p class="card-meaning"></p>
+                    </div>
+                </div>
+                <div class="overall-reading">
+                    <h3>综合解读</h3>
+                    <p id="overall-text"></p>
+                </div>
+                <button id="restart-btn" class="btn-secondary">重新占卜</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>仅供娱乐，请勿过度迷信 ✨</p>
+        </footer>
+    </div>
+
+    <script src="tarot-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
